@@ -1,21 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DocStat - Clinical & Medical Calculator</title>
+  <meta name="description" content="DocStat — Clinical statistics and medical risk scoring calculator built by doctors and engineers for healthcare professionals and medical students.">
+  <title>DocStat — Clinical & Medical Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
+      --bg: #f8fafc;
+      --bg-alt: #f1f5f9;
+      --surface: #ffffff;
+      --surface-glass: rgba(255, 255, 255, 0.88);
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
       --primary: #0284c7;
       --primary-hover: #0369a1;
-      --primary-light: #f0f9ff;
+      --primary-soft: #e0f2fe;
       --teal: #0d9488;
-      --teal-light: #f0fdfa;
-      --dark: #0f172a;
-      --slate: #475569;
-      --light-slate: #64748b;
-      --border: #e2e8f0;
-      --card-bg: rgba(255, 255, 255, 0.95);
+      --teal-hover: #0f766e;
+      --teal-soft: #ccfbf1;
+      --teal-bg: #f0fdfa;
+      --teal-text: #115e59;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 35px -10px rgba(15, 23, 42, 0.12);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-alt: #0f172a;
+      --surface: #131c31;
+      --surface-glass: rgba(19, 28, 49, 0.88);
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --primary-soft: rgba(56, 189, 248, 0.14);
+      --teal: #2dd4bf;
+      --teal-hover: #14b8a6;
+      --teal-soft: rgba(45, 212, 191, 0.16);
+      --teal-bg: rgba(13, 148, 136, 0.12);
+      --teal-text: #5eead4;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 20px 35px -10px rgba(0, 0, 0, 0.6);
     }
 
     * {
@@ -24,54 +62,79 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: var(--dark);
-      background-color: #f8fafc;
-      background-image: radial-gradient(#e0f2fe 1px, transparent 1px), radial-gradient(#f1f5f9 1px, #f8fafc 1px);
-      background-size: 24px 24px;
-      background-position: 0 0, 12px 12px;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(2, 132, 199, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(13, 148, 136, 0.08), transparent 34%);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 2.5rem 1rem 4rem 1rem;
-      transition: background 0.3s ease;
+      line-height: 1.55;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body.has-custom-bg {
+      background-size: cover;
+      background-position: center center;
+      background-attachment: fixed;
+    }
+
+    a {
+      color: inherit;
     }
 
     .container {
       width: 100%;
-      max-width: 680px;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 68px;
       display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
     }
 
-    .card {
-      background: var(--card-bg);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2.25rem 2rem;
-      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
-    }
-
-    .header-section {
-      text-align: center;
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.025em;
     }
 
     .logo-container {
-      width: 80px;
-      height: 80px;
-      margin: 0 auto 1.25rem auto;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0284c7, #0d9488);
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 20px;
-      background: linear-gradient(135deg, #0284c7, #0d9488);
-      box-shadow: 0 8px 16px rgba(2, 132, 199, 0.25);
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.28);
       overflow: hidden;
+      flex-shrink: 0;
     }
 
     .logo-img {
@@ -82,42 +145,180 @@
     }
 
     .logo-svg {
-      width: 44px;
-      height: 44px;
+      width: 22px;
+      height: 22px;
       fill: none;
       stroke: #ffffff;
-      stroke-width: 2.2;
+      stroke-width: 2.3;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
-    h1 {
-      font-size: 2rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-    }
-
     .brand-doc {
-      color: #000000;
+      color: var(--text);
     }
 
     .brand-stat {
-      color: #0066FF;
+      color: var(--primary);
     }
 
-    .tagline {
-      color: var(--light-slate);
-      font-size: 1rem;
-      margin-top: 0.5rem;
-      line-height: 1.5;
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #0369a1, #075985);
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.35);
+    }
+
+    .btn-teal {
+      background: var(--surface);
+      color: var(--teal);
+      border: 1.5px solid var(--teal);
+    }
+
+    .btn-teal:hover {
+      background: var(--teal-bg);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 4rem 0 2.5rem 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: var(--teal-bg);
+      color: var(--teal-text);
+      border: 1px solid var(--teal-soft);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.6); }
+      70% { box-shadow: 0 0 0 8px rgba(13, 148, 136, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.5vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 1rem;
+    }
+
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
     }
 
     .badge-bar {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.5rem;
-      margin-top: 1.25rem;
+      gap: 0.6rem;
     }
 
     .badge {
@@ -126,79 +327,260 @@
       gap: 6px;
       font-size: 0.8rem;
       font-weight: 600;
-      padding: 5px 12px;
+      padding: 6px 12px;
       border-radius: 9999px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
     }
 
-    .badge-android {
-      background: #e0f2fe;
-      color: #0369a1;
-      border: 1px solid #bae6fd;
+    /* HERO PREVIEW CARD */
+    .preview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
     }
 
-    .badge-ios {
-      background: #f1f5f9;
-      color: #334155;
-      border: 1px solid #e2e8f0;
+    .preview-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #0284c7, #0d9488);
     }
 
-    .actions {
+    .preview-header {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 2rem;
-    }
-
-    .btn {
-      display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 14px 22px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 1rem;
-      text-decoration: none;
-      transition: all 0.2s ease;
-      cursor: pointer;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-      border: 1px solid var(--primary);
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-outline {
-      background: #ffffff;
-      color: var(--teal);
-      border: 2px solid var(--teal);
-    }
-
-    .btn-outline:hover {
-      background: var(--teal-light);
-    }
-
-    .section-title {
-      font-size: 1.15rem;
+    .preview-title {
       font-weight: 700;
-      color: var(--dark);
+      font-size: 0.95rem;
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 1rem;
     }
 
+    .preview-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .preview-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 0.75rem;
+    }
+
+    .preview-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .preview-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .preview-icon.teal {
+      background: var(--teal-soft);
+      color: var(--teal-text);
+    }
+
+    .preview-item h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .preview-item p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* STATS STRIP */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin: 1rem 0 3rem 0;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 2px;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 2rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-top: 0.35rem;
+      max-width: 680px;
+    }
+
+    /* CARDS & GRIDS */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 0.75rem;
+    }
+
+    /* PLATFORM COMPARISON */
+    .platform-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .platform-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .platform-tag.teal {
+      background: var(--teal-soft);
+      color: var(--teal-text);
+    }
+
+    .platform-tag.slate {
+      background: var(--bg-alt);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .platform-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .platform-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .check-list {
+      list-style: none;
+      margin-top: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* STEPS */
     .steps-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 0.9rem;
+      margin-top: 1rem;
     }
 
     .step-item {
@@ -206,16 +588,15 @@
       gap: 12px;
       align-items: flex-start;
       font-size: 0.92rem;
-      color: var(--slate);
-      line-height: 1.45;
+      color: var(--text-secondary);
     }
 
     .step-num {
       flex-shrink: 0;
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
-      background: var(--primary-light);
+      background: var(--primary-soft);
       color: var(--primary);
       font-weight: 700;
       font-size: 0.8rem;
@@ -225,113 +606,110 @@
       margin-top: 1px;
     }
 
-    .ios-step-num {
-      background: #f1f5f9;
-      color: #334155;
+    .step-num.teal {
+      background: var(--teal-soft);
+      color: var(--teal-text);
     }
 
-    /* DOCSTAT TEAM SECTION */
-    .team-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin-top: 0.5rem;
+    .callout {
+      background: var(--teal-bg);
+      border-left: 4px solid var(--teal);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      color: var(--teal-text);
+      margin-top: 1rem;
     }
 
-    .team-member {
+    .callout-note {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* VIDEO */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #020617;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .video-wrapper video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* TEAM */
+    .team-card {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 14px 16px;
-      background: #f8fafc;
+      gap: 14px;
+      padding: 1.15rem 1.25rem;
+      background: var(--bg-alt);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border-radius: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .team-member:hover {
+    .team-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 14px -4px rgba(15, 23, 42, 0.08);
+      border-color: var(--primary);
     }
 
     .team-avatar {
-      flex-shrink: 0;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary), var(--teal));
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0284c7, #0d9488);
       color: #ffffff;
-      font-weight: 700;
-      font-size: 0.95rem;
+      font-weight: 800;
+      font-size: 1.05rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      letter-spacing: 0.03em;
+      flex-shrink: 0;
     }
 
     .team-name {
-      font-size: 0.98rem;
       font-weight: 700;
-      color: var(--dark);
+      font-size: 1rem;
     }
 
-    details {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #ffffff;
-      overflow: hidden;
-      margin-top: 0.5rem;
+    .team-role {
+      font-size: 0.82rem;
+      color: var(--text-muted);
     }
 
-    summary {
-      padding: 14px 16px;
-      font-weight: 600;
-      color: var(--dark);
-      cursor: pointer;
-      user-select: none;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    /* ABOUT BANNER */
+    .about-card {
+      background: var(--teal-bg);
+      border: 1px solid var(--teal-soft);
     }
 
-    summary::-webkit-details-marker {
-      display: none;
-    }
-
-    summary::after {
-      content: '+';
-      font-size: 1.3rem;
-      color: var(--light-slate);
-    }
-
-    details[open] summary::after {
-      content: '−';
-    }
-
-    .accordion-content {
-      padding: 0 16px 16px 16px;
-      color: var(--slate);
-      font-size: 0.88rem;
-      line-height: 1.6;
-      border-top: 1px solid var(--border);
-    }
-
+    /* CONTACT */
     .contact-box {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      padding: 12px 16px;
-      background: #f8fafc;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--bg-alt);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      margin-top: 0.5rem;
+      border-radius: var(--radius-sm);
+      margin-top: 1rem;
     }
 
     .email-link {
-      font-weight: 600;
+      font-weight: 700;
       color: var(--primary);
       text-decoration: none;
       font-size: 0.95rem;
@@ -341,301 +719,611 @@
       text-decoration: underline;
     }
 
-    /* FULLSCREEN INTRO VIDEO OVERLAY STYLES (Hidden by default; enabled only on desktop via JS) */
+    /* ACCORDION */
+    details {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-alt);
+      overflow: hidden;
+      margin-top: 0.75rem;
+    }
+
+    summary {
+      padding: 14px 16px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: '+';
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    details[open] summary::after {
+      content: '−';
+    }
+
+    .accordion-content {
+      padding: 14px 16px 16px 16px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: 3rem;
+      border-top: 1px solid var(--border);
+      padding: 2rem 0 2.5rem 0;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    /* FULLSCREEN INTRO OVERLAY (Desktop only via JS) */
     #introOverlay {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
+      inset: 0;
       z-index: 9999;
       display: none;
       align-items: center;
       justify-content: center;
-      background: #ffffff;
+      background: #0f172a;
       overflow: hidden;
       transition: opacity 0.6s ease;
     }
 
     #introVideo {
       position: absolute;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
-    #introOverlay::after {
-      content: '';
+    .intro-controls {
       position: absolute;
-      inset: 0;
+      bottom: 28px;
+      left: 28px;
+      right: 28px;
+      z-index: 10000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       pointer-events: none;
-      background: 
-        radial-gradient(circle at center, rgba(255,255,255,0) 40%, rgba(255,255,255,0.75) 85%, rgba(255,255,255,1) 100%);
     }
 
-    #muteToggleBtn {
-      position: absolute;
-      bottom: 30px;
-      left: 30px;
-      z-index: 10000;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(0, 0, 0, 0.1);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+    .intro-btn {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       color: #0f172a;
-      padding: 10px 14px;
-      border-radius: 50px;
+      padding: 10px 16px;
+      border-radius: 9999px;
       cursor: pointer;
       font-weight: 600;
       font-size: 0.85rem;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      transition: all 0.2s ease;
+      gap: 7px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      transition: transform 0.15s ease, background 0.2s ease;
     }
 
-    #muteToggleBtn:hover {
-      background: rgba(255, 255, 255, 1);
-      transform: scale(1.05);
+    .intro-btn:hover {
+      background: #ffffff;
+      transform: scale(1.03);
     }
 
-    .embedded-video-card {
-      padding: 1.25rem;
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
     }
 
-    .embedded-video-wrapper {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    }
-
-    .embedded-video-wrapper video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--light-slate);
-      font-size: 0.8rem;
-      margin-top: 1.5rem;
+    @media (max-width: 520px) {
+      .hero {
+        padding: 2.5rem 0 1.75rem 0;
+      }
+      .stats-strip {
+        grid-template-columns: 1fr;
+      }
+      .hero-ctas .btn {
+        width: 100%;
+      }
+      .card {
+        padding: 1.35rem;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- FULLSCREEN INTRO OVERLAY (Loaded & played strictly on desktop via JS) -->
+  <!-- FULLSCREEN INTRO OVERLAY (Loaded strictly on desktop via JS) -->
   <div id="introOverlay">
     <video id="introVideo" playsinline muted preload="none"></video>
-    <button id="muteToggleBtn" onclick="toggleIntroAudio()">
-      <svg id="volumeIcon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-      <span id="muteText">Unmute</span>
-    </button>
+    <div class="intro-controls">
+      <button class="intro-btn" id="muteToggleBtn" onclick="toggleIntroAudio()">
+        <svg id="volumeIcon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        <span id="muteText">Unmute</span>
+      </button>
+      <button class="intro-btn" onclick="hideIntroOverlay(document.getElementById('introOverlay'))">
+        Skip Intro →
+      </button>
+    </div>
   </div>
 
-  <div class="container">
-
-    <!-- HERO CARD -->
-    <div class="card header-section">
-      <div class="logo-container" id="logoBox">
-        <svg class="logo-svg" id="logoSvg" viewBox="0 0 24 24">
-          <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-        </svg>
-        <img src="" alt="DocStat Logo" class="logo-img" id="logoImg">
-      </div>
-
-      <h1><span class="brand-doc">Doc</span><span class="brand-stat">Stat</span></h1>
-      <p class="tagline">Clinical statistics and medical risk scoring calculator for healthcare professionals.</p>
-
-      <div class="badge-bar">
-        <span class="badge badge-android">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993.0001.5511-.4483.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993 0 .5511-.4483.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.4116 13.8533 8.125 12 8.125c-1.8533 0-3.5902.2866-5.1368.8247L4.8409 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.775h24c-.3432-4.1161-2.6889-7.5883-6.1185-9.4536"/></svg>
-          APK: Android Only
+  <!-- STICKY NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="nav-brand">
+        <span class="logo-container" id="logoBox">
+          <svg class="logo-svg" id="logoSvg" viewBox="0 0 24 24">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+          </svg>
+          <img src="" alt="DocStat Logo" class="logo-img" id="logoImg">
         </span>
-        <span class="badge badge-ios">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.79 1.06-1.88.94-2.98-.98.04-2.13.67-2.8 1.46-.59.68-1.11 1.79-.97 2.87 1.09.08 2.19-.57 2.83-1.35z"/></svg>
-          iOS: Web App / Home Screen
-        </span>
-      </div>
+        <span><span class="brand-doc">Doc</span><span class="brand-stat">Stat</span></span>
+      </a>
 
-      <div class="actions">
-        <a href="app.html" class="btn btn-primary">
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          Open Web Version (Browser)
-        </a>
-        <a href="DocStat.apk" download="DocStat.apk" class="btn btn-outline">
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-          Download Android APK (~10 MB)
-        </a>
-      </div>
-    </div>
-
-    <!-- HOW TO USE IN IOS -->
-    <div class="card">
-      <div class="section-title">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3" ry="3"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
-        How to Use on iPhone / iPad (iOS)
-      </div>
-      <p style="color: var(--slate); font-size: 0.92rem; margin-bottom: 1rem; line-height: 1.5;">
-        Since app is under-development for iOS platforms hence downloadable file is strictly an Android APK, iOS users can install DocStat directly to their home screen as a standalone web app:
-      </p>
-      <ul class="steps-list">
-        <li class="step-item">
-          <span class="step-num ios-step-num">1</span>
-          <div>Open this website in <strong>Safari</strong> on your iPhone or iPad.</div>
-        </li>
-        <li class="step-item">
-          <span class="step-num ios-step-num">2</span>
-          <div>Tap the <strong>Share</strong> button (the square icon with an arrow pointing upward at the bottom of the screen).</div>
-        </li>
-        <li class="step-item">
-          <span class="step-num ios-step-num">3</span>
-          <div>Scroll down and select <strong>"Add to Home Screen"</strong>.</div>
-        </li>
-        <li class="step-item">
-          <span class="step-num ios-step-num">4</span>
-          <div>Name it <strong>DocStat</strong> and tap <strong>Add</strong> in the top-right corner. It will now launch like a native app without browser bars.</div>
-        </li>
+      <ul class="nav-links">
+        <li><a href="#platforms">Platforms</a></li>
+        <li><a href="#install">Install Guides</a></li>
+        <li><a href="#walkthrough">Walkthrough</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#support">Support</a></li>
       </ul>
 
-      <!-- Added requested text just below iOS guide -->
-      <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px dashed var(--border); font-size: 0.88rem; color: var(--slate); line-height: 1.5;">
-        <strong>iOS webscreen box</strong> ( under-development for iOS platforms )<br>
-        <span style="color: var(--teal); font-weight: 600;">(Soon in playstore and appstores to download directly)</span>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg id="themeIcon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="app.html" class="btn btn-primary btn-sm">Launch App</a>
       </div>
     </div>
+  </header>
 
-    <!-- EMBEDDED VIDEO SECTION (Placed right above Android Installation) -->
-    <div class="card embedded-video-card">
-      <div class="section-title" style="margin-bottom: 0.75rem;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-        App Walkthrough & Overview
-      </div>
-      <div class="embedded-video-wrapper">
-        <video controls>
-          <source src="docstat-intro.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-      </div>
-    </div>
+  <main class="container">
 
-    <!-- ANDROID INSTALLATION & COMPATIBILITY -->
-    <div class="card">
-      <div class="section-title">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-        Android Compatibility & Installation
-      </div>
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            Built for Healthcare Professionals & Medical Students
+          </div>
+          <h1>Clinical statistics &amp; risk scoring, <span class="brand-stat">simplified.</span></h1>
+          <p class="hero-lead">
+            DocStat brings fast, structured clinical calculators and reference-support tools into one clean interface—accessible instantly in your browser or as a lightweight Android APK.
+          </p>
 
-      <div style="background: var(--teal-light); border-left: 4px solid var(--teal); padding: 10px 14px; border-radius: 6px; font-size: 0.88rem; color: #115e59; margin-bottom: 1.25rem;">
-        <strong>System Requirement:</strong> Android 8.0 (Oreo) or higher (API level 26+). Compatible with phones and tablets.
-      </div>
+          <div class="hero-ctas">
+            <a href="app.html" class="btn btn-primary">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              Open Web Version
+            </a>
+            <a href="DocStat.apk" download="DocStat.apk" class="btn btn-teal">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              Download Android APK (~10 MB)
+            </a>
+          </div>
 
-      <ul class="steps-list">
-        <li class="step-item">
-          <span class="step-num">1</span>
-          <div>Tap <strong>Download Android APK</strong> above and wait for the file to finish saving.</div>
-        </li>
-        <li class="step-item">
-          <span class="step-num">2</span>
-          <div>Open your device's <strong>Files</strong> or <strong>Downloads</strong> manager and tap <code>DocStat.apk</code>.</div>
-        </li>
-        <li class="step-item">
-          <span class="step-num">3</span>
-          <div>If prompted with <em>"For security, your phone is not allowed to install unknown apps"</em>, tap <strong>Settings</strong> and toggle on <strong>"Allow from this source"</strong>.</div>
-        </li>
-        <li class="step-item">
-          <span class="step-num">4</span>
-          <div>Return to the installer screen and tap <strong>Install</strong> to finish setup.</div>
-        </li>
-      </ul>
-    </div>
-
-    <!-- DOCSTAT TEAM SECTION (Placed right above Support & Queries) -->
-    <div class="card">
-      <div class="section-title">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        DocStat Team
-      </div>
-      <div class="team-grid">
-        <div class="team-member">
-          <div class="team-avatar">AB</div>
-          <div class="team-name">Dr. Anmol Bansal</div>
+          <div class="badge-bar">
+            <span class="badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color: var(--primary);"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993.0001.5511-.4483.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993 0 .5511-.4483.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.4116 13.8533 8.125 12 8.125c-1.8533 0-3.5902.2866-5.1368.8247L4.8409 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.775h24c-.3432-4.1161-2.6889-7.5883-6.1185-9.4536"/></svg>
+              APK: Android 8.0+
+            </span>
+            <span class="badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.79 1.06-1.88.94-2.98-.98.04-2.13.67-2.8 1.46-.59.68-1.11 1.79-.97 2.87 1.09.08 2.19-.57 2.83-1.35z"/></svg>
+              iOS: Home Screen Web App
+            </span>
+            <span class="badge">
+              <svg width="14" height="14" fill="none" stroke="var(--teal)" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Reference Support Tool
+            </span>
+          </div>
         </div>
-        <div class="team-member">
-          <div class="team-avatar">PP</div>
-          <div class="team-name">Dr. Prakriti Pandey</div>
+
+        <!-- RIGHT SIDE FEATURE OVERVIEW PANEL -->
+        <aside class="preview-card" aria-label="DocStat overview">
+          <div class="preview-header">
+            <div class="preview-title">
+              <svg width="18" height="18" fill="none" stroke="var(--primary)" stroke-width="2.2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              Platform Snapshot
+            </div>
+            <span class="preview-pill">v1.0 • Active</span>
+          </div>
+
+          <div class="preview-item">
+            <div class="preview-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+            </div>
+            <div>
+              <h4>Clinical Calculations &amp; Scoring</h4>
+              <p>Designed for quick bedside reference, ward rounds, and exam preparation.</p>
+            </div>
+          </div>
+
+          <div class="preview-item">
+            <div class="preview-icon teal">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <h4>Doctor-Led Development</h4>
+              <p>Built by clinicians (mostly from MAMC New Delhi) and software engineers.</p>
+            </div>
+          </div>
+
+          <div class="preview-item">
+            <div class="preview-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <h4>Zero-Clutter Access</h4>
+              <p>Works directly in Safari, Chrome, and desktop browsers—no account required.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- QUICK STATS STRIP -->
+    <div class="stats-strip">
+      <div class="stat-box">
+        <div class="stat-value">~10 MB</div>
+        <div class="stat-label">Lightweight Android APK</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">Android 8.0+</div>
+        <div class="stat-label">API Level 26+ (Phones &amp; Tablets)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">Web + Mobile</div>
+        <div class="stat-label">Browser &amp; iOS Home Screen</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">Coming Soon</div>
+        <div class="stat-label">Google Play &amp; Apple App Store</div>
+      </div>
+    </div>
+
+    <!-- PLATFORMS OVERVIEW -->
+    <section id="platforms">
+      <div class="section-header">
+        <div class="section-kicker">Availability</div>
+        <h2>Choose how you access DocStat</h2>
+        <p>Run DocStat immediately on any modern browser, or install it on your mobile device for faster daily access.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card platform-card">
+          <div>
+            <span class="platform-tag">Recommended for All</span>
+            <h3>Web App (Browser)</h3>
+            <p>Instant access on Windows, macOS, Linux, tablets, and smartphones with no download needed.</p>
+            <ul class="check-list">
+              <li>✓ Always runs the latest version</li>
+              <li>✓ Full desktop &amp; mobile responsiveness</li>
+              <li>✓ Zero storage space required</li>
+            </ul>
+          </div>
+          <a href="app.html" class="btn btn-primary btn-sm">Open Web App →</a>
+        </div>
+
+        <div class="card platform-card">
+          <div>
+            <span class="platform-tag teal">Android Only</span>
+            <h3>Android APK</h3>
+            <p>Standalone install package for Android phones and tablets running Android 8.0 (Oreo) or newer.</p>
+            <ul class="check-list">
+              <li>✓ Compact ~10 MB download</li>
+              <li>✓ Direct app icon &amp; launcher access</li>
+              <li>✓ Play Store release coming soon</li>
+            </ul>
+          </div>
+          <a href="DocStat.apk" download="DocStat.apk" class="btn btn-teal btn-sm">Download DocStat.apk</a>
+        </div>
+
+        <div class="card platform-card">
+          <div>
+            <span class="platform-tag slate">iOS Under Development</span>
+            <h3>iPhone &amp; iPad</h3>
+            <p>Native iOS App Store build is under development. Use Safari to pin DocStat directly to your home screen.</p>
+            <ul class="check-list">
+              <li>✓ Launches without browser bars</li>
+              <li>✓ Behaves like a native app icon</li>
+              <li>✓ App Store release coming soon</li>
+            </ul>
+          </div>
+          <a href="#install" class="btn btn-teal btn-sm">View iOS Steps</a>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- SUPPORT SECTION -->
-    <div class="card">
-      <div class="section-title">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        Support & Queries
-      </div>
-      <p style="color: var(--slate); font-size: 0.92rem;">
-        For feature suggestions, clinical formula feedback, or bug reports:
-      </p>
-      <div class="contact-box">
-        <span style="font-size: 0.9rem; color: var(--light-slate);">Email Support:</span>
-        <a href="mailto:docstat.data@gmail.com" class="email-link">docstat.data@gmail.com</a>
-      </div>
-    </div>
-
-    <!-- WHO ARE WE? / TEAM INFO SECTION (Just above Terms & Conditions) -->
-    <div class="card" style="background: #f0fdfa; border: 1px solid #ccfbf1;">
-      <div class="section-title" style="color: #115e59;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        Who are we?
-      </div>
-      <p style="color: #334155; font-size: 0.92rem; line-height: 1.6; margin-bottom: 1rem;">
-        DocStat team consists of doctors (mostly from MAMC New Delhi) and computer programmers that constantly seeks solution for helping healthcare professionals and medical students.
-      </p>
-      <p style="color: #334155; font-size: 0.92rem; line-height: 1.6; margin-bottom: 1rem;">
-        Give us feedbacks for our product on email or in app feedback chatbox.
-      </p>
-      <p style="color: #0f766e; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.75rem;">
-        Soon to be on apple appstore and playstores stay tuned.
-      </p>
-      <p style="color: var(--slate); font-size: 0.88rem;">
-        Regards,<br>
-        <strong>Team DocStat</strong>
-      </p>
-    </div>
-
-    <!-- TERMS & CONDITIONS -->
-    <div class="card">
-      <div class="section-title" style="margin-bottom: 0.5rem;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--light-slate)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        Legal & Clinical Disclaimer
+    <!-- INSTALLATION GUIDES -->
+    <section id="install">
+      <div class="section-header">
+        <div class="section-kicker">Setup Guides</div>
+        <h2>Quick installation on iOS &amp; Android</h2>
+        <p>Follow the steps below depending on your device.</p>
       </div>
 
-      <details>
-        <summary>Terms & Conditions</summary>
-        <div class="accordion-content">
-          <p style="margin-top: 10px;"><strong>1. Clinical Judgment:</strong> DocStat is designed solely as an informational reference and educational-support calculator for trained healthcare professionals. It does not replace independent clinical evaluation or diagnostic judgment.</p>
-          <p style="margin-top: 10px;"><strong>2. No Doctor-Patient Relationship:</strong> The calculations, values, and guidelines generated by DocStat do not constitute medical consultations or patient-specific treatment directives.</p>
-          <p style="margin-top: 10px;"><strong>3. Updates & Edits:</strong> your future legal statements, terms of use, or data privacy guidelines will be regularly updated directly in this section.</p>
+      <div class="grid-2">
+        <!-- iOS GUIDE -->
+        <div class="card">
+          <div class="card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3" ry="3"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
+            How to Use on iPhone / iPad (iOS)
+          </div>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">
+            Since the native iOS app is under development, the downloadable file is strictly an Android APK. iOS users can add DocStat to their home screen as a standalone web app:
+          </p>
+          <ul class="steps-list">
+            <li class="step-item">
+              <span class="step-num">1</span>
+              <div>Open this website in <strong>Safari</strong> on your iPhone or iPad.</div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">2</span>
+              <div>Tap the <strong>Share</strong> button (square icon with an arrow pointing upward).</div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">3</span>
+              <div>Scroll down and select <strong>"Add to Home Screen"</strong>.</div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">4</span>
+              <div>Name it <strong>DocStat</strong> and tap <strong>Add</strong> in the top-right corner to launch it full-screen.</div>
+            </li>
+          </ul>
+          <div class="callout-note">
+            <strong>iOS Webscreen Box:</strong> Native app under development for iOS platforms.<br>
+            <span style="color: var(--teal); font-weight: 600;">Soon on Google Play Store and Apple App Store for direct download.</span>
+          </div>
         </div>
-      </details>
+
+        <!-- ANDROID GUIDE -->
+        <div class="card">
+          <div class="card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            Android Compatibility &amp; Installation
+          </div>
+          <div class="callout" style="margin-top: 0;">
+            <strong>System Requirement:</strong> Android 8.0 (Oreo) or higher (API level 26+). Compatible with phones and tablets.
+          </div>
+          <ul class="steps-list">
+            <li class="step-item">
+              <span class="step-num teal">1</span>
+              <div>Tap <strong>Download Android APK</strong> and wait for the file to finish saving.</div>
+            </li>
+            <li class="step-item">
+              <span class="step-num teal">2</span>
+              <div>Open your device's <strong>Files</strong> or <strong>Downloads</strong> manager and tap <code>DocStat.apk</code>.</div>
+            </li>
+            <li class="step-item">
+              <span class="step-num teal">3</span>
+              <div>If prompted with <em>"For security, your phone is not allowed to install unknown apps"</em>, tap <strong>Settings</strong> and toggle on <strong>"Allow from this source"</strong>.</div>
+            </li>
+            <li class="step-item">
+              <span class="step-num teal">4</span>
+              <div>Return to the installer screen and tap <strong>Install</strong> to finish setup.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- WALKTHROUGH VIDEO -->
+    <section id="walkthrough">
+      <div class="section-header">
+        <div class="section-kicker">Preview</div>
+        <h2>App walkthrough &amp; overview</h2>
+        <p>A quick look at how DocStat is structured and how to navigate it efficiently.</p>
+      </div>
+      <div class="card" style="padding: 1.25rem;">
+        <div class="video-wrapper">
+          <video controls preload="metadata">
+            <source src="docstat-intro.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM & WHO WE ARE -->
+    <section id="team">
+      <div class="section-header">
+        <div class="section-kicker">Team DocStat</div>
+        <h2>Who are we?</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card about-card">
+          <p style="color: var(--text); font-size: 0.96rem; line-height: 1.65; margin-bottom: 1rem;">
+            The <strong>DocStat team</strong> consists of doctors (mostly from <strong>MAMC New Delhi</strong>) and computer programmers who continuously seek practical solutions to help healthcare professionals and medical students.
+          </p>
+          <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin-bottom: 1rem;">
+            Share your feedback, clinical formula suggestions, or feature requests via email or inside the in-app feedback chatbox.
+          </p>
+          <p style="color: var(--teal-text); font-weight: 700; font-size: 0.9rem; margin-bottom: 0.75rem;">
+            Soon to be on Apple App Store and Google Play Store — stay tuned.
+          </p>
+          <p style="color: var(--text-secondary); font-size: 0.88rem;">
+            Regards,<br>
+            <strong>Team DocStat</strong>
+          </p>
+        </div>
+
+        <div class="card" style="display: flex; flex-direction: column; justify-content: center; gap: 1rem;">
+          <div class="team-card">
+            <div class="team-avatar">AB</div>
+            <div>
+              <div class="team-name">Dr. Anmol Bansal</div>
+              <div class="team-role">DocStat Team</div>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar">PP</div>
+            <div>
+              <div class="team-name">Dr. Prakriti Pandey</div>
+              <div class="team-role">DocStat Team</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPPORT & LEGAL -->
+    <section id="support">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Support &amp; Queries
+          </div>
+          <p style="color: var(--text-secondary); font-size: 0.92rem;">
+            For feature suggestions, clinical formula feedback, or bug reports, reach out directly:
+          </p>
+          <div class="contact-box">
+            <div>
+              <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;">Email Support</div>
+              <a href="mailto:docstat.data@gmail.com" class="email-link">docstat.data@gmail.com</a>
+            </div>
+            <button type="button" class="btn btn-teal btn-sm" id="copyEmailBtn" onclick="copySupportEmail()">
+              Copy Email
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Legal &amp; Clinical Disclaimer
+          </div>
+          <details>
+            <summary>Terms &amp; Conditions</summary>
+            <div class="accordion-content">
+              <p><strong>1. Clinical Judgment:</strong> DocStat is designed solely as an informational reference and educational-support calculator for trained healthcare professionals. It does not replace independent clinical evaluation or diagnostic judgment.</p>
+              <p><strong>2. No Doctor–Patient Relationship:</strong> The calculations, values, and guidelines generated by DocStat do not constitute medical consultations or patient-specific treatment directives.</p>
+              <p><strong>3. Updates &amp; Edits:</strong> Future legal statements, terms of use, and data privacy guidelines will be updated directly in this section.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; <span id="year"></span> <strong>DocStat</strong> • Built for clinical decision support</div>
+      <div class="footer-links">
+        <a href="app.html">Open App</a>
+        <a href="#install">Install Guides</a>
+        <a href="#team">Team</a>
+        <a href="mailto:docstat.data@gmail.com">docstat.data@gmail.com</a>
+      </div>
     </div>
-
-    <footer>
-      &copy; DocStat • Built for clinical decision support
-    </footer>
-
-  </div>
+  </footer>
 
   <script>
+    // Dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle with localStorage persistence
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const savedTheme = localStorage.getItem('docstat-theme');
+    if (savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      setSunIcon();
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('docstat-theme', next);
+      if (next === 'dark') setSunIcon();
+      else setMoonIcon();
+    });
+
+    function setSunIcon() {
+      themeIcon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+    }
+
+    function setMoonIcon() {
+      themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    }
+
+    // Copy support email
+    function copySupportEmail() {
+      const btn = document.getElementById('copyEmailBtn');
+      const email = 'docstat.data@gmail.com';
+      navigator.clipboard?.writeText(email).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy Email'; }, 2000);
+      }).catch(() => {
+        window.location.href = 'mailto:' + email;
+      });
+    }
+
+    // Desktop-only intro video
     function isDesktopDevice() {
       const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
       const hasDesktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -662,9 +1350,7 @@
     function hideIntroOverlay(overlay) {
       if (!overlay) return;
       overlay.style.opacity = '0';
-      setTimeout(() => {
-        overlay.remove();
-      }, 600);
+      setTimeout(() => { overlay.remove(); }, 600);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -674,21 +1360,13 @@
       if (isDesktopDevice() && introOverlay && introVideo) {
         introOverlay.style.display = 'flex';
         introVideo.src = 'docstat-intro.mp4';
-        introVideo.play().catch(() => {
-          // If autoplay fails or file is missing, skip straight to the page
-          introOverlay.remove();
-        });
-
+        introVideo.play().catch(() => { introOverlay.remove(); });
         introVideo.addEventListener('ended', () => hideIntroOverlay(introOverlay));
         introVideo.addEventListener('error', () => introOverlay.remove());
-
         introOverlay.addEventListener('click', (e) => {
-          if (e.target.id === 'introOverlay') {
-            hideIntroOverlay(introOverlay);
-          }
+          if (e.target.id === 'introOverlay') hideIntroOverlay(introOverlay);
         });
       } else if (introOverlay) {
-        // On mobile/tablet devices, remove the intro overlay completely so no video loads or plays
         introOverlay.remove();
       }
 
@@ -712,14 +1390,10 @@
       const currentUrl = urls[0];
       const img = new Image();
       img.onload = function() {
+        document.body.classList.add('has-custom-bg');
         document.body.style.backgroundImage = `linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.72)), url('${currentUrl}')`;
-        document.body.style.backgroundSize = 'cover';
-        document.body.style.backgroundPosition = 'center center';
-        document.body.style.backgroundAttachment = 'fixed';
       };
-      img.onerror = function() {
-        tryBackgroundCandidates(urls.slice(1));
-      };
+      img.onerror = function() { tryBackgroundCandidates(urls.slice(1)); };
       img.src = currentUrl;
     }
 
@@ -734,9 +1408,7 @@
         logoImg.style.display = 'block';
         logoSvg.style.display = 'none';
       };
-      img.onerror = function() {
-        tryLogoCandidates(urls.slice(1));
-      };
+      img.onerror = function() { tryLogoCandidates(urls.slice(1)); };
       img.src = currentUrl;
     }
   </script>
